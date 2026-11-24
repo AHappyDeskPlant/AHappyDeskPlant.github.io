@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calum Smith</title>
-<meta name="description" content="Calum Smith: statistics, probabilistic models and AI safety.">
+<meta name="description" content="Calum Smith: statistics, machine learning, AI safety, computer architecture and hardware.">
 <meta name="theme-color" content="#050a14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calum Smith">
-<meta property="og:description" content="Statistician exploring AI safety.">
+<meta property="og:description" content="Exploring statistics, AI and computer hardware.">
 <meta property="og:url" content="https://ahappydeskplant.github.io/">
 <meta property="og:image" content="https://ahappydeskplant.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -61,7 +61,7 @@ article p:last-child{margin-bottom:0}
 .btn.main{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:500}
 .btn.main:hover{border-color:var(--text);color:var(--bg)}
 footer{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:760px){main section{grid-template-columns:1fr;padding:3.5rem 1.25rem}main section>h2{position:static}.top{font-size:.66rem;letter-spacing:.06em}.top i,.top .brand span{display:none}.nl{display:flex;gap:1rem}}
+@media(max-width:760px){main section{grid-template-columns:1fr;padding:3.5rem 1.25rem}main section>h2{position:static}.top{font-size:.66rem;letter-spacing:.06em}.top i,.top .brand span{display:none}.nl{display:flex;flex-wrap:wrap;gap:.45rem .85rem}}
 @media(max-width:980px){.top .tag{display:none}}
 footer a{color:var(--cyan);text-underline-offset:3px}
 </style>
@@ -71,12 +71,12 @@ footer a{color:var(--cyan);text-underline-offset:3px}
   <canvas id="pf" aria-hidden="true"></canvas>
   <nav class="top" aria-label="Sections">
     <a class="brand" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V15"/><path d="M16 19C9 19 5 15 5 8c7 0 11 4 11 11z"/><path d="M16 15c0-6 4-10 11-10 0 7-4 11-11 10z"/></svg><span>[ A Happy Desk Plant ]</span></a>
-    <span class="nl"><a href="#research">Research</a><i>/</i><a href="#experience">Experience</a><i>/</i><a href="#education">Education</a><i>/</i><a href="#contact">Contact</a></span>
-    <span class="tag">Statistician<br>exploring AI safety</span>
+    <span class="nl"><a href="#research">Research</a><i>/</i><a href="#projects">Projects</a><i>/</i><a href="#experience">Experience</a><i>/</i><a href="#education">Education</a><i>/</i><a href="#contact">Contact</a></span>
+    <span class="tag">Statistics / AI<br>Computer hardware</span>
   </nav>
   <div class="hero-text">
     <h1>Calum Smith</h1>
-    <p class="sub">Statistician exploring AI safety.</p>
+    <p class="sub">Exploring statistics, AI and computer hardware.</p>
     <p class="note"><b>[ PARTICLE FILTER ]</b>A particle filter in miniature. Move your cursor: the white ring is the hidden position and the small white dots are noisy readings of it. The blue dots are the filter’s guesses, and the amber dot and line are its estimate and recent path.</p>
   </div>
 </header>
@@ -85,7 +85,9 @@ footer a{color:var(--cyan);text-underline-offset:3px}
   <section id="about">
     <h2><span class="n">1</span>About</h2>
     <div>
-      <p>I’ve just finished an MSc in Statistics with Data Science at Warwick, and I’m now exploring AI safety. I’m especially interested in how we can understand what’s going on inside AI models through mechanistic interpretability, and in using evals to test whether models are really doing what we think they’re doing, including whether they might be scheming.</p>
+      <p>I’ve just finished an MSc in Statistics with Data Science at Warwick. I’m interested in understanding how computers work at every level, from digital logic and processor architecture to the software and mathematical models they run.</p>
+      <p>On the research side, I’m interested in probabilistic modelling and AI safety, particularly mechanistic interpretability and evaluations of model behaviour. On the engineering side, I want to understand how CPUs and GPUs work, how software interacts with hardware, and how those choices shape the performance of machine learning systems.</p>
+      <p>I enjoy learning by building things from scratch and understanding why they work.</p>
       <p>Before that, I spent two years as a quantitative analyst in gas pricing at SEFE.</p>
     </div>
   </section>
@@ -93,6 +95,11 @@ footer a{color:var(--cyan);text-underline-offset:3px}
   <section id="research">
     <h2><span class="n">2</span>Research</h2>
     <div>
+      <article>
+        <h3>Morality-Related Representations in Language Models</h3>
+        <p class="meta">Mercial Technical AI Safety Fellowship, November 2026. In progress.</p>
+        <p>I’m investigating whether moral acceptability is linearly decodable from the internal representations of language models, how sensitive the results are to the choice of probing method, and whether representations learned from human scenarios generalise to AI behaviours.</p>
+      </article>
       <article>
         <h3>A Practical Block-Sampling Particle Filter</h3>
         <p class="meta">Warwick MSc dissertation, 2026. Supervised by Prof. Adam Johansen.</p>
@@ -107,8 +114,25 @@ footer a{color:var(--cyan);text-underline-offset:3px}
     </div>
   </section>
 
+  <section id="projects">
+    <h2><span class="n">3</span>Projects</h2>
+    <div>
+      <p>The Little AI Lab is a long-term personal project to understand computing from first principles. I plan to explore two parallel directions, driven by curiosity rather than a fixed roadmap.</p>
+      <article>
+        <h3>Hardware &amp; Computer Architecture</h3>
+        <p class="meta">The Little AI Lab / Planned exploration</p>
+        <p>I want to understand how a computer is built, from logic gates and registers to an instruction set and a working processor. My first goal is to design and simulate a small 8-bit CPU, then explore describing it in Verilog and implementing it on an FPGA.</p>
+      </article>
+      <article>
+        <h3>Machine Learning Systems</h3>
+        <p class="meta">The Little AI Lab / Planned exploration</p>
+        <p>I want to understand what happens between a mathematical model and the hardware that executes it. Over time, I hope to build a small language model inference engine in C++ and CUDA, exploring memory, parallelism and the trade-offs involved in running models efficiently on local hardware.</p>
+      </article>
+    </div>
+  </section>
+
   <section id="experience">
-    <h2><span class="n">3</span>Experience</h2>
+    <h2><span class="n">4</span>Experience</h2>
     <div>
       <article>
         <h3>Quantitative Analyst, Gas Pricing</h3>
@@ -124,7 +148,7 @@ footer a{color:var(--cyan);text-underline-offset:3px}
   </section>
 
   <section id="education">
-    <h2><span class="n">4</span>Education</h2>
+    <h2><span class="n">5</span>Education</h2>
     <div>
       <article>
         <h3>University of Warwick</h3>
@@ -143,7 +167,7 @@ footer a{color:var(--cyan);text-underline-offset:3px}
   </section>
 
   <section id="contact">
-    <h2><span class="n">5</span>Contact</h2>
+    <h2><span class="n">6</span>Contact</h2>
     <div>
       <p>The quickest way to reach me is on LinkedIn. My code is on GitHub.</p>
       <div class="links">
