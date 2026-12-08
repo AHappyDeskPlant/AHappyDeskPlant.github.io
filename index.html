@@ -1,253 +1,163 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calum Smith</title>
-<meta name="description" content="Calum Smith: statistics, machine learning, AI safety, computer architecture and hardware.">
-<meta name="theme-color" content="#050a14">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Calum Smith">
-<meta property="og:description" content="Exploring statistics, AI and computer hardware.">
-<meta property="og:url" content="https://ahappydeskplant.github.io/">
-<meta property="og:image" content="https://ahappydeskplant.github.io/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQuOCAtNy4xKSBzY2FsZSgyLjMpIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NWM0ZjUiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNiAyOVYxNSIvPjxwYXRoIGQ9Ik0xNiAxOUM5IDE5IDUgMTUgNSA4YzcgMCAxMSA0IDExIDExeiIvPjxwYXRoIGQ9Ik0xNiAxNWMwLTYgNC0xMCAxMS0xMCAwIDctNCAxMS0xMSAxMHoiLz48L2c+PC9zdmc+" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#050a14;--panel:#08111f;--text:#e3ebf7;--muted:#8798b5;--line:#17314f;--cyan:#45c4f5;--amber:#ffb547;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font:400 .95rem/1.75 var(--mono)}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-h1,h2,h3{font-family:var(--mono);margin:0;line-height:1.15}
-b{font-weight:500}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(1.25rem,4vw,3rem) clamp(2.5rem,6vh,4rem);overflow:hidden}
-#pf{position:absolute;inset:0;width:100%;height:100%;display:block}
-.top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:.9rem clamp(1.25rem,4vw,3rem);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line);background:rgba(5,10,20,.7);backdrop-filter:blur(6px)}
-.top a{color:var(--muted);text-decoration:none}
-.top a:hover{color:var(--text)}
-.top i{font-style:normal;color:var(--line);margin:0 .9rem}
-.top .brand{display:flex;align-items:center;gap:.7rem;color:var(--cyan)}
-.top .brand svg{width:28px;height:28px;flex:none}
-.top .tag{padding:.4rem .8rem;border:1px solid rgba(69,196,245,.45);background:rgba(8,17,31,.6);color:var(--text);font-size:.66rem;line-height:1.5;letter-spacing:.12em}
-.hero-text{position:relative;z-index:1}
-.hero h1{font-size:clamp(2.4rem,9vw,7.5rem);font-weight:500;letter-spacing:.03em;text-transform:uppercase}
-.sub{margin:1rem 0 0;font-size:clamp(1rem,2vw,1.35rem);color:var(--muted)}
-.note,.skills{padding:1.1rem 1.25rem;border:1px solid var(--line);background:var(--panel)}
-.note{margin:2rem 0 0;max-width:56ch;font-size:.8rem;line-height:1.7;color:var(--muted);background:rgba(8,17,31,.75)}
-.skills{margin:1.25rem 0 0;max-width:none}
-.note b,.skills b{display:block;margin-bottom:.5rem;font-size:.72rem;font-weight:400;letter-spacing:.14em;color:var(--cyan)}
-main section{display:grid;grid-template-columns:minmax(170px,1fr) 3fr;gap:2rem;max-width:1100px;margin:0 auto;padding:5rem 1.5rem;border-top:1px solid var(--line)}
-main section>h2{display:flex;align-items:center;gap:.75rem;font-size:1rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);position:sticky;top:2rem;align-self:start}
-.n{display:grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;border:1px solid var(--cyan);color:var(--text);font-size:.85rem;letter-spacing:0}
-article{position:relative;padding:1.4rem 1.5rem 1.2rem;border:1px solid var(--line);background:var(--panel)}
-article::before{content:"";position:absolute;top:-1px;left:-1px;width:10px;height:10px;border-top:1px solid var(--cyan);border-left:1px solid var(--cyan)}
-article+article{margin-top:1.25rem}
-h3{font-size:1.1rem;font-weight:500}
-.meta{margin:.4rem 0 .8rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
-p{margin:0 0 1rem;max-width:66ch}
-article p:last-child{margin-bottom:0}
-.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.btn{display:inline-block;padding:.65rem 1.2rem;border:1px solid var(--line);border-radius:2px;text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;transition:border-color .2s,color .2s}
-.btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.btn.main{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:500}
-.btn.main:hover{border-color:var(--text);color:var(--bg)}
-footer{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:760px){main section{grid-template-columns:1fr;padding:3.5rem 1.25rem}main section>h2{position:static}.top{font-size:.66rem;letter-spacing:.06em}.top i,.top .brand span{display:none}.nl{display:flex;flex-wrap:wrap;gap:.45rem .85rem}}
-@media(max-width:980px){.top .tag{display:none}}
-footer a{color:var(--cyan);text-underline-offset:3px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calum Smith</title>
+  <meta name="description" content="Calum Smith — statistics, computing and machine learning.">
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #222;
+      --muted: #666;
+      --link: #245b91;
+      --line: #ddd;
+      --width: 720px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: var(--width);
+      margin: 3.5rem auto;
+      padding: 0 1.25rem;
+      color: var(--text);
+      background: #fff;
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+    }
+
+    .tagline {
+      margin: 0.2rem 0 1.5rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 2rem 0 0.55rem;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+
+    p { margin: 0 0 0.8rem; }
+
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    li { padding: 0.12rem 0; }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    .date {
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      body { margin-top: 2rem; }
+    }
+  </style>
 </head>
 <body>
-<header class="hero">
-  <canvas id="pf" aria-hidden="true"></canvas>
-  <nav class="top" aria-label="Sections">
-    <a class="brand" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V15"/><path d="M16 19C9 19 5 15 5 8c7 0 11 4 11 11z"/><path d="M16 15c0-6 4-10 11-10 0 7-4 11-11 10z"/></svg><span>[ A Happy Desk Plant ]</span></a>
-    <span class="nl"><a href="#research">Research</a><i>/</i><a href="#projects">Projects</a><i>/</i><a href="#experience">Experience</a><i>/</i><a href="#education">Education</a><i>/</i><a href="#contact">Contact</a></span>
-    <span class="tag">Statistics / AI<br>Computer hardware</span>
-  </nav>
-  <div class="hero-text">
+  <header>
     <h1>Calum Smith</h1>
-    <p class="sub">Exploring statistics, AI and computer hardware.</p>
-    <p class="note"><b>[ PARTICLE FILTER ]</b>A particle filter in miniature. Move your cursor: the white ring is the hidden position and the small white dots are noisy readings of it. The blue dots are the filter’s guesses, and the amber dot and line are its estimate and recent path.</p>
-  </div>
-</header>
+    <p class="tagline">Statistics · Computing · Machine Learning</p>
+  </header>
 
-<main>
-  <section id="about">
-    <h2><span class="n">1</span>About</h2>
-    <div>
-      <p>I’ve just finished an MSc in Statistics with Data Science at Warwick. I’m interested in understanding how computers work at every level, from digital logic and processor architecture to the software and mathematical models they run.</p>
-      <p>On the research side, I’m interested in probabilistic modelling and AI safety, particularly mechanistic interpretability and evaluations of model behaviour. On the engineering side, I want to understand how CPUs and GPUs work, how software interacts with hardware, and how those choices shape the performance of machine learning systems.</p>
-      <p>I enjoy learning by building things from scratch and understanding why they work.</p>
-      <p>Before that, I spent two years as a quantitative analyst in gas pricing at SEFE.</p>
-    </div>
-  </section>
+  <main>
+    <p>
+      I am interested in how computers work and how I can interact with them
+      using software. Specifically, I want to understand the intuitions behind each
+      layer of abstraction, why computers are built the way they are and,
+      how I can contribute ideas in the future. There is a LOT that I do not understand
+      and I look forward to learning more.
+    </p>
 
-  <section id="research">
-    <h2><span class="n">2</span>Research</h2>
-    <div>
-      <article>
-        <h3>Morality-Related Representations in Language Models</h3>
-        <p class="meta">Mercial Technical AI Safety Fellowship, November–December 2026. Completed.</p>
-        <p>I investigated whether moral acceptability is linearly decodable from language model activations, and how probing method affects conclusions about generalisation from human scenarios to AI behaviours. The results highlight substantial sensitivity to the choice of probing method.</p>
-        <div class="links">
-          <a class="btn main" href="https://github.com/AHappyDeskPlant/moral-representations/blob/main/write_up/article_v1.md" target="_blank" rel="noopener">Read research article</a>
-          <a class="btn" href="https://github.com/AHappyDeskPlant/moral-representations" target="_blank" rel="noopener">Code &amp; results</a>
-        </div>
-      </article>
-      <article>
-        <h3>A Practical Block-Sampling Particle Filter</h3>
-        <p class="meta">Warwick MSc dissertation, 2026. Supervised by Prof. Adam Johansen.</p>
-        <p>Particle filters track a hidden state through noisy data, but each resampling step thins out their memory of the past. Block sampling fixes this by revising earlier states with later observations, yet it only has a closed form for linear Gaussian models. I trained a conditional VAE to learn it offline, so each online step takes a single forward pass.</p>
-        <p>On simulated data and real USD/GBP returns, it reduced the variance of the likelihood estimates and beat an independently trained network, though the gains were modest on harder models. A useful lesson: the VAE’s training loss doesn’t control the filter’s weight variance, so I checked proposals with filter diagnostics instead.</p>
-      </article>
-      <article>
-        <h3>AI Safety Fellowship, Technical Track</h3>
-        <p class="meta">Warwick EA &amp; AI Societies, autumn 2025.</p>
-        <p>I presented on variational autoencoders, the model class at the centre of my dissertation.</p>
-      </article>
-    </div>
-  </section>
+    <h2>Research</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/AHappyDeskPlant/moral-representations/blob/main/write_up/article_v1.md">
+          Morality-Related Representations in Language Models
+        </a>
+        <span class="date"> — Mercial Technical AI Safety Fellowship, 2026</span>
+      </li>
+      <li>
+        <a href="https://github.com/AHappyDeskPlant/bspf-amortised">
+          A Practical Block-Sampling Particle Filter
+        </a>
+        <span class="date"> — MSc dissertation, University of Warwick, 2026</span>
+      </li>
+      <li>
+        AI Safety Fellowship, Technical Track
+        <span class="date"> — Warwick EA &amp; AI Societies, 2025</span>
+      </li>
+    </ul>
 
-  <section id="projects">
-    <h2><span class="n">3</span>Projects</h2>
-    <div>
-      <p>The Little AI Lab is a long-term personal project to understand computing from first principles. I plan to explore two parallel directions, driven by curiosity rather than a fixed roadmap.</p>
-      <article>
-        <h3>Hardware &amp; Computer Architecture</h3>
-        <p class="meta">The Little AI Lab / Planned exploration</p>
-        <p>I want to understand how a computer is built, from logic gates and registers to an instruction set and a working processor. My first goal is to design and simulate a small 8-bit CPU, then explore describing it in Verilog and implementing it on an FPGA.</p>
-      </article>
-      <article>
-        <h3>Machine Learning Systems</h3>
-        <p class="meta">The Little AI Lab / Planned exploration</p>
-        <p>I want to understand what happens between a mathematical model and the hardware that executes it. Over time, I hope to build a small language model inference engine in C++ and CUDA, exploring memory, parallelism and the trade-offs involved in running models efficiently on local hardware.</p>
-      </article>
-    </div>
-  </section>
+    <h2>Projects</h2>
+    <ul>
+      <li>
+        <strong>My Lab.</strong>
+        Personal projects exploring computing from first principles, including
+        computer architecture, C programming and machine learning systems.
+      </li>
+    </ul>
 
-  <section id="experience">
-    <h2><span class="n">4</span>Experience</h2>
-    <div>
-      <article>
-        <h3>Quantitative Analyst, Gas Pricing</h3>
-        <p class="meta">SEFE, July 2022 to December 2023.</p>
-        <p>I produced and quality-controlled the daily forward gas curves (NBP, TTF) that served as the primary pricing reference for B2B supply contracts in the UK and Netherlands, and maintained the pricing framework behind them.</p>
-      </article>
-      <article>
-        <h3>Flexible Portfolio Analyst</h3>
-        <p class="meta">SEFE, May 2021 to July 2022.</p>
-        <p>I reconciled the data supporting £100m+ of monthly billing on a flexible gas portfolio.</p>
-      </article>
-    </div>
-  </section>
+    <h2>Experience</h2>
+    <ul>
+      <li>
+        Quantitative Analyst, Gas Pricing
+        <span class="date"> — SEFE, 2022–2023</span><br>
+        Produced and quality-controlled daily NBP and TTF forward gas curves
+        used as pricing references for B2B supply contracts in the UK and
+        Netherlands, and maintained the pricing framework.
+      </li>
+      <li>
+        Flexible Portfolio Analyst
+        <span class="date"> — SEFE, 2021–2022</span><br>
+        Reconciled data supporting more than £100m in monthly billing on a
+        flexible gas portfolio.
+      </li>
+    </ul>
 
-  <section id="education">
-    <h2><span class="n">5</span>Education</h2>
-    <div>
-      <article>
-        <h3>University of Warwick</h3>
-        <p class="meta">MSc Statistics with Data Science, 2025 to 2026.</p>
-      </article>
-      <article>
-        <h3>Durham University</h3>
-        <p class="meta">MSc Finance, 2019 to 2020.</p>
-      </article>
-      <article>
-        <h3>University of Manchester</h3>
-        <p class="meta">BSc (Hons) Mathematics, 2015 to 2018.</p>
-      </article>
-      <p class="skills"><b>[ SKILLS ]</b>Python (NumPy, Pandas, scikit-learn, PyTorch), R, Git and LaTeX. Monte Carlo and MCMC, Bayesian inference, state-space models and VAEs.</p>
-    </div>
-  </section>
+    <h2>Education</h2>
+    <ul>
+      <li>MSc Statistics with Data Science, University of Warwick <span class="date"> — 2025–2026</span></li>
+      <li>MSc Finance, Durham University <span class="date"> — 2019–2020</span></li>
+      <li>BSc (Hons) Mathematics, University of Manchester <span class="date"> — 2015–2018</span></li>
+    </ul>
 
-  <section id="contact">
-    <h2><span class="n">6</span>Contact</h2>
-    <div>
-      <p>The quickest way to reach me is on LinkedIn. My code is on GitHub.</p>
-      <div class="links">
-        <a class="btn main" href="https://www.linkedin.com/in/calumwillsmith/">LinkedIn</a>
-        <a class="btn" href="https://github.com/AHappyDeskPlant">GitHub</a>
-        <a class="btn" href="Calum_Smith_CV.pdf">Download CV</a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>© 2026 Calum Smith<br>Design inspired by <a href="https://youtu.be/pVI_smLgTY0" target="_blank" rel="noopener">a video by PewDiePie</a></footer>
+    <h2>Elsewhere</h2>
+    <ul>
+      <li><a href="https://github.com/AHappyDeskPlant">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/calumwillsmith/">LinkedIn</a></li>
+      <li><a href="Calum_Smith_CV.pdf">CV</a></li>
+    </ul>
+  </main>
 
-<script>
-(()=>{
-const hero=document.querySelector('.hero'),c=document.getElementById('pf'),x=c.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const N=160,SP=9,SO=42,NO=8,NE=50;
-let fr=0,W=0,H=0,P=[],w=[],T={x:0,y:0},E={x:0,y:0},obs=[],est=[],ptr=null,last=-1e9,t0=performance.now(),vis=true;
-const g=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
-const path=s=>({x:W*(.58+.3*Math.sin(.45*s)),y:H*(.36+.2*Math.sin(.7*s+1))});
-function fit(){
-  const d=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();
-  W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-  const p=path(0);T={x:p.x,y:p.y};E={x:p.x,y:p.y};obs=[];est=[];
-  P=Array.from({length:N},()=>({x:p.x+g()*60,y:p.y+g()*60}));w=new Array(N).fill(1/N);
-}
-function resample(){
-  const o=[];let cum=w[0],i=0;const u=Math.random()/N;
-  for(let j=0;j<N;j++){const t=u+j/N;while(t>cum&&i<N-1){i++;cum+=w[i]}o.push({x:P[i].x,y:P[i].y})}
-  P=o;w.fill(1/N);
-}
-function step(now){
-  const p=path((now-t0)/1000),goal=(ptr&&now-last<3000)?ptr:p;
-  T.x+=(goal.x-T.x)*.12;T.y+=(goal.y-T.y)*.12;
-  const ox=T.x+g()*SO,oy=T.y+g()*SO;
-  let sum=0;
-  for(let i=0;i<N;i++){
-    const q=P[i];q.x+=g()*SP;q.y+=g()*SP;
-    const dx=q.x-ox,dy=q.y-oy;
-    w[i]=w[i]*Math.exp(-(dx*dx+dy*dy)/(2*SO*SO))+1e-300;sum+=w[i];
-  }
-  let ess=0,ex=0,ey=0;
-  for(let i=0;i<N;i++){w[i]/=sum;ess+=w[i]*w[i];ex+=w[i]*P[i].x;ey+=w[i]*P[i].y}
-  E.x=ex;E.y=ey;
-  if(++fr%5===0){obs.push([ox,oy]);if(obs.length>NO)obs.shift();}
-  est.push([ex,ey]);if(est.length>NE)est.shift();
-  if(1/ess<N/2)resample();
-}
-function draw(){
-  x.clearRect(0,0,W,H);
-  for(let i=0;i<obs.length;i++){
-    const a=(i+1)/obs.length;
-    x.fillStyle='rgba(232,237,245,'+(.8*a)+')';x.beginPath();x.arc(obs[i][0],obs[i][1],1+1.2*a,0,6.283);x.fill();
-  }
-  x.lineWidth=1.5;x.lineCap='round';
-  for(let i=1;i<est.length;i++){
-    x.strokeStyle='rgba(255,181,71,'+(.55*i/est.length)+')';
-    x.beginPath();x.moveTo(est[i-1][0],est[i-1][1]);x.lineTo(est[i][0],est[i][1]);x.stroke();
-  }
-  for(let i=0;i<N;i++){
-    x.fillStyle='rgba(69,196,245,'+Math.min(1,.12+w[i]*N*.4)+')';
-    x.beginPath();x.arc(P[i].x,P[i].y,1.6,0,6.283);x.fill();
-  }
-  x.strokeStyle='rgba(232,237,245,.8)';x.lineWidth=1;x.beginPath();x.arc(T.x,T.y,9,0,6.283);x.stroke();
-  x.fillStyle='#ffb547';x.beginPath();x.arc(E.x,E.y,3.2,0,6.283);x.fill();
-}
-function warm(){fit();for(let k=0;k<90;k++)step(t0+k*16);draw()}
-function loop(now){if(vis){step(now);draw()}requestAnimationFrame(loop)}
-hero.addEventListener('pointermove',e=>{
-  const r=c.getBoundingClientRect();
-  ptr={x:e.clientX-r.left,y:e.clientY-r.top};last=performance.now();
-});
-new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
-addEventListener('resize',()=>{fit();if(reduce)warm()});
-if(reduce){warm()}else{fit();requestAnimationFrame(loop)}
-})();
-</script>
+  <footer>
+    Last updated December 2026.
+  </footer>
 </body>
 </html>
